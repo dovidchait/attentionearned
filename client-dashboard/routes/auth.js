@@ -27,7 +27,9 @@ router.post('/login', async (req, res) => {
     await sendMagicLink(email, link);
   } catch (err) {
     console.error('Magic link error:', err.message);
-    // Still redirect to "sent" — don't reveal whether the address exists
+    // The address is registered (not_found already returned above), so saying
+    // "sent" here would only leave the client waiting for an email that isn't coming.
+    return res.redirect('/auth/login?error=send_failed');
   }
 
   res.redirect('/auth/login?sent=1');

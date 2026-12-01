@@ -72,7 +72,11 @@ export async function sendMagicLink(toEmail, link) {
     return sendViaMailgun(toEmail, subject, html, text);
   }
 
-  // Dev fallback — no credentials configured
+  // No backend configured. In production the link would only reach the server
+  // log, and the client would wait for an email that never comes: fail instead.
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('No email backend configured: set EMAILIT_API_KEY (or MAILGUN_API_KEY + MAILGUN_DOMAIN)');
+  }
   console.log(`\n🔗  Magic link for ${toEmail}:\n    ${link}\n`);
 }
 

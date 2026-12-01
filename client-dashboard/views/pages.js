@@ -7,6 +7,7 @@ export function loginPage({ sent = false, error = null } = {}) {
     email_required: 'Please enter your email address.',
     not_found: "That email isn't registered. <a href=\"/auth/signup\">Request access</a>.",
     expired: 'That link has expired. Request a new one.',
+    send_failed: "We couldn't send your sign-in email. Please try again in a few minutes.",
     invalid: 'Invalid sign-in link. Request a new one.',
   };
   return `<!doctype html>
